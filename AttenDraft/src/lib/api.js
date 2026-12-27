@@ -1,6 +1,7 @@
 // Thin fetch wrapper for the AttenDraft ASP.NET API.
 // Error bodies vary by controller: { message }, a bare JSON string, ProblemDetails (errors{}), or empty (404/403).
-const BASE = import.meta.env.DEV ? '' : (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/^http:\/\/(?!localhost(?=:|\/|$)|127\.0\.0\.1(?=:|\/|$))/i, 'https://');
+const BASE = import.meta.env.DEV ? '' : API_URL.replace(/\/$/, '');
 const KEY = 'attendraft.session';
 
 export const getSession = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || null; } catch { return null; } };
