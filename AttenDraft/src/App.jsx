@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AppShell, RequireAuth, RequireStaff } from './components/Layout.jsx';
 import { Skeleton } from './components/ui.jsx';
 import { useAuth } from './lib/auth.jsx';
@@ -45,6 +46,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <SpeedInsights />
     </Suspense>
   );
 }
